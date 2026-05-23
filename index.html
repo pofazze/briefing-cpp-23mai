@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Briefing das Reuniões · CPP · 23 Mai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#08080a; --bg-2:#11100e; --bg-3:#1a1814; --bg-4:#25201a;
+  --border:#2a2620; --border-2:#3a3328;
+  --gold:#d4af37; --gold-soft:#c9a860; --gold-bright:#f0c869; --gold-dark:#8a7028;
+  --text:#f8f5ec; --text-2:#c4bfb4; --text-3:#7e7a72; --text-4:#4d4944;
+  --danger:#e07b67; --success:#80b09c; --info:#87a9c7; --plum:#b88fb0;
+  --serif:'Crimson Pro',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --shadow-soft:0 4px 30px rgba(0,0,0,.4);
+  --shadow-gold:0 0 80px -20px rgba(212,175,55,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.07),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(212,175,55,.05),transparent 60%);pointer-events:none;z-index:0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+p{color:var(--text-2)}
+a{color:var(--gold-bright);text-decoration:none;transition:color .15s}
+a:hover{color:var(--gold)}
+strong{color:var(--text);font-weight:600}
+em{color:var(--gold-bright);font-style:italic;font-weight:500}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(8,8,10,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:13px 22px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1rem;color:var(--text)}
+.brand-mark{width:30px;height:30px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:.72rem;font-family:var(--sans);flex:none}
+.reserved{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--danger);border:1px solid rgba(224,123,103,.4);padding:4px 9px;border-radius:30px;white-space:nowrap}
+
+/* hero */
+.hero{padding:64px 0 30px;text-align:center}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;background:linear-gradient(90deg,var(--gold-soft),var(--gold-bright),var(--gold-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:16px 0 8px}
+.hero .date{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--gold-bright)}
+.hero p.lead{max-width:60ch;margin:18px auto 0;color:var(--text-2);font-size:1.02rem}
+
+/* timeline chips */
+.agenda{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 8px}
+.ag-card{display:block;background:linear-gradient(160deg,var(--bg-2),var(--bg-3));border:1px solid var(--border);border-radius:16px;padding:16px 14px;text-align:left;transition:.2s;position:relative;overflow:hidden}
+.ag-card:hover{border-color:var(--gold-dark);transform:translateY(-3px);box-shadow:var(--shadow-soft)}
+.ag-card .t{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+.ag-card .n{font-family:var(--serif);font-size:1.12rem;color:var(--text);margin-top:6px;line-height:1.15}
+.ag-card .s{font-size:.74rem;color:var(--text-3);margin-top:5px}
+.ag-card .rec{display:inline-block;margin-top:9px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px}
+.rec.has{color:var(--success);border:1px solid rgba(128,176,156,.4)}
+.rec.gen{color:var(--text-3);border:1px solid var(--border-2)}
+
+/* sticky nav */
+.subnav{position:sticky;top:56px;z-index:90;background:rgba(8,8,10,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:34px}
+.subnav-in{display:flex;gap:8px;max-width:1080px;margin:0 auto;padding:10px 22px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav a{flex:none;font-size:.78rem;font-weight:600;color:var(--text-2);padding:7px 14px;border:1px solid var(--border);border-radius:30px;background:var(--bg-2);white-space:nowrap}
+.subnav a:hover{border-color:var(--gold-dark);color:var(--gold-bright)}
+
+/* doctor section */
+.doc{padding:60px 0 12px;border-top:1px solid var(--border)}
+.doc:first-of-type{border-top:none}
+.doc-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin-bottom:8px}
+.time-badge{font-family:var(--sans);font-weight:700;font-size:.78rem;letter-spacing:.06em;color:#08080a;background:linear-gradient(135deg,var(--gold-bright),var(--gold));padding:7px 13px;border-radius:10px;flex:none}
+.doc h2{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+.doc-sub{color:var(--text-2);font-size:1rem;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.pill{font-size:.7rem;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:30px;border:1px solid var(--border-2);color:var(--text-2)}
+.pill.gold{color:var(--gold-bright);border-color:var(--gold-dark);background:rgba(212,175,55,.08)}
+.pill.ok{color:var(--success);border-color:rgba(128,176,156,.4);background:rgba(128,176,156,.08)}
+.pill.warn{color:var(--danger);border-color:rgba(224,123,103,.4)}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.card{background:linear-gradient(160deg,var(--bg-2),rgba(26,24,20,.6));border:1px solid var(--border);border-radius:16px;padding:22px}
+.card h4{font-size:.74rem;font-family:var(--sans);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.idline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(42,38,32,.6);font-size:.9rem}
+.idline:last-child{border-bottom:none}
+.idline .k{color:var(--text-3);flex:none}
+.idline .v{color:var(--text);text-align:right;font-weight:500}
+.card ul{list-style:none}
+.card li{position:relative;padding:7px 0 7px 22px;font-size:.92rem;color:var(--text-2);border-bottom:1px solid rgba(42,38,32,.5)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--gold-dark)}
+.card li.q::before{background:var(--info)}
+.card li.warnli::before{background:var(--danger)}
+
+/* dor block */
+.dor{margin-top:22px;background:linear-gradient(120deg,rgba(212,175,55,.1),rgba(212,175,55,.02));border:1px solid var(--gold-dark);border-left:3px solid var(--gold);border-radius:14px;padding:20px 22px}
+.dor .lbl{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.dor p{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--text);line-height:1.4}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.stat{background:var(--bg-2);border:1px solid var(--border);border-radius:14px;padding:16px 14px;text-align:center}
+.stat .num{font-family:var(--serif);font-size:1.6rem;color:var(--gold-bright);line-height:1}
+.stat .lab{font-size:.66rem;letter-spacing:.04em;color:var(--text-3);margin-top:7px;text-transform:uppercase}
+
+/* recording block */
+.rec-block{margin-top:24px;background:linear-gradient(160deg,rgba(128,176,156,.07),var(--bg-2));border:1px solid rgba(128,176,156,.35);border-radius:18px;padding:26px;position:relative}
+.rec-block .tag{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--success);margin-bottom:6px}
+.rec-block h3{font-size:1.5rem;color:var(--text);margin:4px 0 14px}
+.rec-block .quote{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--text);border-left:3px solid var(--success);padding:6px 0 6px 16px;margin:18px 0;line-height:1.45}
+.steps{counter-reset:s;margin-top:8px}
+.step{position:relative;padding:13px 0 13px 44px;border-bottom:1px solid rgba(42,38,32,.6)}
+.step:last-child{border-bottom:none}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-family:var(--serif);font-size:.95rem;display:grid;place-items:center}
+.step b{color:var(--text);font-weight:600}
+.step span{display:block;font-size:.88rem;color:var(--text-3);margin-top:3px}
+
+/* warn block */
+.warn{margin-top:18px;background:rgba(224,123,103,.07);border:1px solid rgba(224,123,103,.3);border-radius:14px;padding:18px 20px}
+.warn .lbl{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--danger);margin-bottom:10px}
+.warn ul{list-style:none}
+.warn li{position:relative;padding:5px 0 5px 20px;font-size:.9rem;color:var(--text-2)}
+.warn li::before{content:"!";position:absolute;left:0;top:5px;color:var(--danger);font-weight:700}
+
+/* links row */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{font-size:.8rem;padding:7px 14px;border:1px solid var(--border-2);border-radius:30px;color:var(--text-2)}
+.links a:hover{border-color:var(--gold-dark);color:var(--gold-bright)}
+
+.sub-h{font-size:.74rem;font-family:var(--sans);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:26px 0 0}
+
+footer{margin-top:60px;border-top:1px solid var(--border);padding:34px 0 60px;text-align:center}
+footer p{font-size:.8rem;color:var(--text-4)}
+footer .mk{color:var(--gold);font-family:var(--serif);font-size:1rem}
+
+@media(max-width:760px){
+  .agenda{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .subnav{top:55px}
+}
+@media(max-width:430px){.agenda{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-mark">CPP</span><span>Cirurgião Particular Premium</span></div>
+    <span class="reserved">● Reservado · Patrick + Mateus</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Briefing de Reuniões · Mentoria CPP</span>
+    <h1>4 Cirurgiões, 1 Tarde</h1>
+    <div class="date">Sábado · 23 de Maio · 2026</div>
+    <p class="lead">Tudo o que vocês precisam saber sobre cada um antes de entrar na sala — dados reais, números, dor central e o que destravar em cada sessão. Onde existe gravação (Pitágoras), o briefing traz o que de fato foi dito e fechado.</p>
+
+    <div class="agenda">
+      <a class="ag-card" href="#matheus">
+        <div class="t">13h00 – 14h00</div>
+        <div class="n">Dr. Matheus Moro Rabesquine</div>
+        <div class="s">Otorrino · Rinoplastia · Santos/SP</div>
+        <span class="rec gen">Info geral · dossiê</span>
+      </a>
+      <a class="ag-card" href="#pitagoras">
+        <div class="t">14h00 – 15h00</div>
+        <div class="n">Dr. Pitágoras Kieling Jr.</div>
+        <div class="s">Coloproctologia · São Leopoldo/RS</div>
+        <span class="rec has">● Tem gravação</span>
+      </a>
+      <a class="ag-card" href="#alex">
+        <div class="t">16h00 – 17h00</div>
+        <div class="n">Dr. Alex Caso Rodriguez</div>
+        <div class="s">Ortopedia · São Paulo/SP</div>
+        <span class="rec gen">Info geral · dossiê</span>
+      </a>
+      <a class="ag-card" href="#paulo">
+        <div class="t">17h00 – 18h00</div>
+        <div class="n">Dr. Paulo Victor Pereira</div>
+        <div class="s">Ortop. pé/tornozelo · Brasília/DF</div>
+        <span class="rec gen">Info geral · dossiê FBI</span>
+      </a>
+    </div>
+  </header>
+</div>
+
+<div class="subnav">
+  <div class="subnav-in">
+    <a href="#matheus">13h · Matheus Rabesquine</a>
+    <a href="#pitagoras">14h · Pitágoras Kieling</a>
+    <a href="#alex">16h · Alex Caso</a>
+    <a href="#paulo">17h · Paulo Victor</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ===================== MATHEUS ===================== -->
+<section class="doc" id="matheus">
+  <div class="doc-head">
+    <span class="time-badge">13h00</span>
+    <div>
+      <h2>Dr. Matheus Moro Rabesquine</h2>
+      <div class="doc-sub">Otorrinolaringologia · Rinoplastia estética e funcional · Santos + Guarujá / SP</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill ok">Mentorado fechado · R$48k cartão</span>
+    <span class="pill gold">Perfil: Gavião (provável)</span>
+    <span class="pill">Score 6,5/10 · potencial 8,5</span>
+    <span class="pill">Onboarding 17/05 · 1ª sessão de acompanhamento</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Identidade</h4>
+      <div class="idline"><span class="k">CRM / RQE</span><span class="v">125359/SP · 44729</span></div>
+      <div class="idline"><span class="k">Tempo / volume</span><span class="v">17 anos · 5.000+ cirurgias</span></div>
+      <div class="idline"><span class="k">Consulta</span><span class="v">R$ 550</span></div>
+      <div class="idline"><span class="k">Ticket cirurgia</span><span class="v">Não publica · "sob consulta"</span></div>
+      <div class="idline"><span class="k">Doctoralia</span><span class="v">189 reviews · 5★</span></div>
+      <div class="idline"><span class="k">Instagram</span><span class="v">@matheus_rabesquine + @rinoplastiamatheus</span></div>
+    </div>
+    <div class="card">
+      <h4>Onde ele está</h4>
+      <ul>
+        <li>Marca própria de verdade: domínio .com.br, simulador 3D pré-op, financiamento <strong>18x sem juros</strong> — raro entre os mentorados</li>
+        <li>Otorrino que faz rinoplastia = argumento de <strong>segurança funcional</strong> único contra plástico puro</li>
+        <li>Portfólio de <strong>14+ convênios</strong> aceitos = sintoma clássico de saúde convênio-dependente</li>
+        <li>Identidade dividida: ora otorrino funcional (Doctoralia), ora cirurgião estético (site/IG)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dor">
+    <div class="lbl">Dor central</div>
+    <p>Volume gigante sem precificação à altura. 5.000 cirurgias, mas página sem ticket e parcelamento em 18x = "médico de volume preso no ticket médio". Os 189 reviews 5★ estão soltos, desconectados do funil de rinoplastia.</p>
+  </div>
+
+  <p class="sub-h">O que destravar nesta sessão</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Plano de ação (30 dias)</h4>
+      <ul>
+        <li>Extrair os números reais: ticket atual de cirurgia, % particular vs convênio, faturamento, tamanho do time</li>
+        <li>Cortar os 5 piores convênios — começar a sair da dependência</li>
+        <li>Definir ticket de cirurgia particular: <strong>R$ 28–38k</strong> (justificado por dupla credencial otorrino + 5k cirurgias)</li>
+        <li>Nomear o produto: ex. <em>"Rinoplastia Estruturada por Otorrino — respiração + estética em 1 cirurgia"</em></li>
+        <li>Conectar os 189 reviews da Doctoralia na landing do site (prova social no funil)</li>
+        <li>Subir 30 antes/depois novos (hoje só 3 casos no site para 5k cirurgias)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Perguntas-chave</h4>
+      <ul>
+        <li class="q">Qual o ticket real de uma rinoplastia hoje e por que o 18x sem juros?</li>
+        <li class="q">Quanto do faturamento é estético particular vs otorrino convênio?</li>
+        <li class="q">Como ele comunica o preço hoje — é ele, secretária, PDF?</li>
+        <li class="q">Por que duas contas de Instagram? Qual cresce mais?</li>
+        <li class="q">Operação espalhada Santos + Guarujá: dá pra concentrar?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">
+    <div class="lbl">Cuidados</div>
+    <ul>
+      <li>Confirmar grafia: é <strong>Matheus (com H)</strong>, Moro Rabesquine — não "Mateus"</li>
+      <li>Tinha registro duplicado no sistema ("Matheus Rinoplastia Santos") — é a mesma pessoa</li>
+      <li>Review crítico registrado: "exame muito breve" → sinaliza pressa na consulta, risco de churn premium</li>
+    </ul>
+  </div>
+
+  <div class="links">
+    <a href="https://drmatheusrabesquine.com.br" target="_blank" rel="noopener">Site</a>
+    <a href="https://www.instagram.com/rinoplastiamatheus/" target="_blank" rel="noopener">@rinoplastiamatheus</a>
+    <a href="https://www.doctoralia.com.br/matheus-moro-rabesquine/otorrino/santos" target="_blank" rel="noopener">Doctoralia</a>
+  </div>
+</section>
+
+<!-- ===================== PITAGORAS ===================== -->
+<section class="doc" id="pitagoras">
+  <div class="doc-head">
+    <span class="time-badge">14h00</span>
+    <div>
+      <h2>Dr. Pitágoras Kieling Junior</h2>
+      <div class="doc-sub">Coloproctologia · Videolaparoscopia colorretal · São Leopoldo / RS (Vale dos Sinos)</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill ok">Fechou em 07/05 · R$47k (12× R$4.700)</span>
+    <span class="pill gold">Perfil: Pato → Gavião · base de Águia</span>
+    <span class="pill">Score 9/10 — maior arbitragem da carteira</span>
+    <span class="pill warn">Esta reunião = Onboarding (afinar a estratégia)</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Identidade</h4>
+      <div class="idline"><span class="k">CRM / RQE</span><span class="v">RS 20637 · 13633</span></div>
+      <div class="idline"><span class="k">Idade / carreira</span><span class="v">58→59 anos · 31 anos de formado</span></div>
+      <div class="idline"><span class="k">Formação</span><span class="v">IRCAD Strasbourg + Lubeck SP</span></div>
+      <div class="idline"><span class="k">Volume</span><span class="v">10.000+ colono · 16.000+ proc.</span></div>
+      <div class="idline"><span class="k">Doctoralia</span><span class="v">931 reviews · 5★</span></div>
+      <div class="idline"><span class="k">Clínica</span><span class="v">Endosinos · 300m² (saiu de 37,5m²)</span></div>
+      <div class="idline"><span class="k">YouTube</span><span class="v">Preparo de colono · ~600k views (orgânico)</span></div>
+    </div>
+    <div class="card">
+      <h4>Quem ele é (da gravação)</h4>
+      <ul>
+        <li>2º casamento, <strong>5 filhos</strong>. Filha começando medicina agora</li>
+        <li>Sócio de uma <strong>rádio web</strong> (com André Chui) — entrevistou ministro, políticos. Faz por lazer</li>
+        <li>Geração analógica (Hotmail, site Wix) <strong>mas estuda IA</strong> — usa Adapta One no dia a dia</li>
+        <li>Gosta de viajar, jet ski com a esposa. Sai do consultório ~17h</li>
+        <li>Perfil técnico-reservado: <em>"meu perfil não vai ser 100% o perfil de vocês"</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dor">
+    <div class="lbl">Dor central</div>
+    <p>Currículo Champions League cobrando preço de Série C. 31 anos de excelência técnica que viraram prática, mas não viraram patrimônio. Opera como funcionário do próprio talento.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">R$150k</div><div class="lab">Faturamento bruto/mês (clínica)</div></div>
+    <div class="stat"><div class="num">~R$30k</div><div class="lab">Sobra em mês bom + R$10k pró-labore</div></div>
+    <div class="stat"><div class="num">R$37k</div><div class="lab">Recebe da Unimed/mês</div></div>
+    <div class="stat"><div class="num">~30</div><div class="lab">Cirurgias/mês (orificiais) + exames</div></div>
+  </div>
+
+  <div class="rec-block">
+    <span class="tag">🎙️ O que saiu da gravação · diagnóstico 07/05</span>
+    <h3>A estratégia já foi vendida na call. Agora é torná-la precisa.</h3>
+    <p>Na call de fechamento, Patrick e Mateus já desenharam o caminho com ele. Os números reais que ele entregou: hemorroidectomia pela Unimed paga <strong>R$ 350–400</strong>; particular ele cobra R$ 3k; laparoscopia particular R$ 15k total (R$ 10k de honorário); consulta R$ 500. <strong>Não faz tráfego pago</strong> (confundia Doctoralia com tráfego). Este onboarding é para transformar o plano abaixo em execução.</p>
+
+    <div class="steps">
+      <div class="step"><b>Plano de acompanhamento pós-cirúrgico (cobrável fora da Unimed)</b><span>Protocolo pré-op + enfermeira em casa + acompanhamento 6 meses + telefone pessoal + grupo. Cobra R$ 3–5k/procedimento; contrata enfermeira a R$ 2.500–3.500. 30 cirurgias × R$ 3k = <strong>+R$ 90–100k/mês</strong>, sem sair da Unimed e dentro da legalidade. É a fase 1 — destravar primeiro.</span></div>
+      <div class="step"><b>Reprecificar a consulta</b><span>R$ 500 → R$ 700 já agora (autoridade de 31 anos suporta R$ 1.200–1.500). Volume grande absorve qualquer queda marginal.</span></div>
+      <div class="step"><b>Subir o ticket da cirurgia particular</b><span>Hemorroida R$ 3k → R$ 10k; colectomia → R$ 20–25k. Atender só quem quer particular; deixar o resto seguir pela Unimed.</span></div>
+      <div class="step"><b>Postura de fechamento</b><span>Comunicar o honorário com firmeza (chega de "mais ou menos"), fechar na consulta, já agendar a data, e <strong>cobrar a consulta antecipada no agendamento</strong> (zera no-show). Treinar a secretária nisso.</span></div>
+      <div class="step"><b>Tráfego pago no Instagram (fase 2)</b><span>Hoje é zero. Potencial de +R$ 200k. CPP não é agência — ajuda ele a escolher e gerir uma. Atenção: ele já "queimou o carro" com agências antes.</span></div>
+      <div class="step"><b>Visão empresarial</b><span>Currículo forte o bastante pra colocar médicos júnior operando sob a marca dele (modelo Matheus). Meta: sair do bloco em 5–10 anos administrando, não operando aos 70.</span></div>
+    </div>
+
+    <p class="quote">"Eu não consigo enxergar um médico com 20 anos de história não ganhando pelo menos R$120–150 mil por mês, limpo." — Patrick, na call</p>
+  </div>
+
+  <p class="sub-h">Compromissos já fechados</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>O que ele aceitou</h4>
+      <ul>
+        <li>Mentoria <strong>R$ 47k</strong> (12× R$ 4.700, cartão — quer aproveitar pontos/milhas)</li>
+        <li>Reunião em grupo <strong>1×/semana às 20h</strong> (ele sinalizou que 20h pode ser apertado — tudo fica gravado)</li>
+        <li>Encontro presencial <strong>6–7 de agosto · Alphaville</strong></li>
+        <li>Garantia: dobro da mentoria ou devolução do dinheiro</li>
+        <li>Filha (medicina) ganha acesso à plataforma</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Perguntas-chave do onboarding</h4>
+      <ul>
+        <li class="q">Já implementou ou começou o plano de acompanhamento? Onde travou?</li>
+        <li class="q">Reajustou a consulta? Está cobrando antecipado no agendamento?</li>
+        <li class="q">Tem alguém pra executar o marketing/tráfego ou precisa de indicação de agência?</li>
+        <li class="q">Como a secretária comunica preço hoje? Dá pra treinar essa semana?</li>
+        <li class="q">O que ele NÃO está conseguindo aplicar daquilo que conversamos?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">
+    <div class="lbl">Cuidados com o Pitágoras</div>
+    <ul>
+      <li>Ele já sabe quase tudo na teoria — repete "não é nada novo". O jogo é <strong>execução</strong>, não informação</li>
+      <li>Apego forte à legalidade do convênio ("dentro das regras"). Reforçar: o plano de acompanhamento é 100% legal, a Unimed não cobre acompanhamento</li>
+      <li>Perfil reservado: respeitar o temperamento, não empurrar uma persona de influencer que não é ele</li>
+      <li>Tempo/agenda corrida é objeção real — mostrar que a plataforma fica gravada</li>
+    </ul>
+  </div>
+
+  <div class="links">
+    <a href="https://www.drpitagoraskieling.com.br/" target="_blank" rel="noopener">Site</a>
+    <a href="https://www.instagram.com/pitagoraskieling/" target="_blank" rel="noopener">@pitagoraskieling</a>
+    <a href="https://www.doctoralia.com.br/pitagoras-kieling-junior/coloproctologista/sao-leopoldo" target="_blank" rel="noopener">Doctoralia (931 reviews)</a>
+  </div>
+</section>
+
+<!-- ===================== ALEX ===================== -->
+<section class="doc" id="alex">
+  <div class="doc-head">
+    <span class="time-badge">16h00</span>
+    <div>
+      <h2>Dr. Alex Caso Rodriguez</h2>
+      <div class="doc-sub">Ortopedia e Traumatologia · São Paulo capital / SP</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill ok">Mentorado #22 · diagnóstico 13/05</span>
+    <span class="pill gold">Perfil: Pato em transição → Urubu</span>
+    <span class="pill">Score ~55/100 (a calibrar)</span>
+    <span class="pill warn">Sub-especialidade ainda A CONFIRMAR</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Identidade</h4>
+      <div class="idline"><span class="k">CRM / RQE</span><span class="v">203062/SP · 121052</span></div>
+      <div class="idline"><span class="k">TEOT</span><span class="v">17831 (SBOT, ~2020–2022)</span></div>
+      <div class="idline"><span class="k">Instagram</span><span class="v">@dralexcasorodriguez</span></div>
+      <div class="idline"><span class="k">Seguidores</span><span class="v">1.007 seg · <strong>7.700 seguindo</strong> · 49 posts</span></div>
+      <div class="idline"><span class="k">WhatsApp</span><span class="v">(11) 95980-2484</span></div>
+      <div class="idline"><span class="k">Origem</span><span class="v">Desafio CPP Maio/2026</span></div>
+    </div>
+    <div class="card">
+      <h4>Sinais lidos do Instagram</h4>
+      <ul>
+        <li>Bio é currículo empilhado (nome + CRM + RQE + TEOT) — autoridade institucional, sem narrativa de paciente</li>
+        <li>Relação invertida 1.007 × 7.700: segue massa esperando follow-back. <strong>Pato digital clássico em transição</strong></li>
+        <li>49 posts = cadência baixa, sem linha editorial</li>
+        <li>TEOT 17xxx = médico jovem-intermediário, ainda construindo patrimônio + autoridade</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dor">
+    <div class="lbl">Dor central provável</div>
+    <p>Identidade médica empilhada em credencial, não em proposta de valor. Convênio-dependência sem ticket Premium e uma estratégia digital cega — confunde alcance (seguir 7.700) com autoridade. Nunca foi orientado.</p>
+  </div>
+
+  <p class="sub-h">Como conduzir</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>O que mapear / destravar</h4>
+      <ul>
+        <li>Estrutura: clínica própria? agenda? equipe? % convênio vs particular? faturamento?</li>
+        <li>Posicionamento Premium: bio, narrativa, dor do paciente, sub-especialidade escolhida</li>
+        <li>Pricing + funil particular: sair do convênio, criar oferta Premium</li>
+        <li>Cadência editorial: 49 posts → 300 com método; parar o follow-back cego</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Perguntas-chave</h4>
+      <ul>
+        <li class="q">Qual a sub-especialidade exata? Joelho, quadril, esporte, coluna, mão, trauma?</li>
+        <li class="q">Tem relação familiar com o <strong>Dr. Ever Caso Rodriguez</strong> (oftalmo USP)?</li>
+        <li class="q">Por que segue 7.700 pra ter 1.000? O que acha que falta?</li>
+        <li class="q">Onde se sente travado hoje?</li>
+        <li class="q">Onde quer estar em 12 meses — ticket, marca, agenda?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">
+    <div class="lbl">Cuidados</div>
+    <ul>
+      <li>Sobrenome "Caso Rodriguez" é raríssimo — hipótese forte de parentesco com Dr. Ever Caso Rodriguez. Se for irmão, muda o pitch (códigos de família médica imigrante)</li>
+      <li>Objeções esperadas de Pato: "R$60k é muito", "não tenho tempo, agenda lotada", "já tentei marketing", "meu nicho é técnico, paciente não decide por marketing"</li>
+      <li>Divisão de papéis na call: Patrick puxa identidade, Mateus puxa clínica</li>
+    </ul>
+  </div>
+
+  <div class="links">
+    <a href="https://www.instagram.com/dralexcasorodriguez/" target="_blank" rel="noopener">@dralexcasorodriguez</a>
+  </div>
+</section>
+
+<!-- ===================== PAULO VICTOR ===================== -->
+<section class="doc" id="paulo">
+  <div class="doc-head">
+    <span class="time-badge">17h00</span>
+    <div>
+      <h2>Dr. Paulo Victor de Souza Pereira</h2>
+      <div class="doc-sub">Ortopedia · Pé e tornozelo · Águas Claras, Brasília / DF (ICOD)</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill ok">Mentorado #23 · adicionado 21/05</span>
+    <span class="pill gold">Perfil: "Pato com 5 estrelas"</span>
+    <span class="pill warn">Sem dossiê fechado — montar nesta sessão</span>
+    <span class="pill">Dossiê FBI disponível</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Identidade</h4>
+      <div class="idline"><span class="k">CRM / RQE</span><span class="v">DF 22186 · 17862</span></div>
+      <div class="idline"><span class="k">Clínica</span><span class="v">Sócio fundador ICOD desde 2018 (8 anos)</span></div>
+      <div class="idline"><span class="k">Posição</span><span class="v">Único responsável pé/tornozelo</span></div>
+      <div class="idline"><span class="k">Consulta</span><span class="v">R$ 350 (baixo p/ Brasília classe A)</span></div>
+      <div class="idline"><span class="k">Doctoralia</span><span class="v">151 reviews · 5★</span></div>
+      <div class="idline"><span class="k">Instagram</span><span class="v">Zero pessoal · só @clinicaicod</span></div>
+    </div>
+    <div class="card">
+      <h4>Onde ele está</h4>
+      <ul>
+        <li>É o sócio <strong>"operador"</strong>: opera, não constrói marca. Sem site próprio, sem IG pessoal, sem Lattes</li>
+        <li>Sócios Giancarlo Mariano e Joubert Toledo têm clínica própria paralela — ele virou "o cara do pé que atende plano"</li>
+        <li>Carteira pesada de <strong>funcionalismo público federal</strong>: Postal Saúde, Saúde Caixa, BACEN, STF, TST, Serpro, Conab</li>
+        <li>Atende Águas Claras (classe média alta) E Paranoá (popular) = ainda pegando o que vem</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dor">
+    <div class="lbl">Dor central</div>
+    <p>8 anos de sócio sem marca pessoal. 151 cinco-estrelas — matéria-prima ouro — subutilizadas. R$ 350 de consulta é dinheiro deixado na mesa. Sabe que precisa de Instagram, mas está paralisado.</p>
+  </div>
+
+  <p class="sub-h">Como conduzir — perguntar mais que afirmar</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Pontos de conexão (já mapeados)</h4>
+      <ul>
+        <li>"151 reviews 5★ é um ativo absurdo. Quantos desses voltam pra você de outras dores além de pé?"</li>
+        <li>"O Giancarlo e o Joubert têm clínica própria. Você nunca pensou em construir uma marca de pé/tornozelo dentro do guarda-chuva?"</li>
+        <li>"R$350 com 151 cinco-estrelas — em Brasília você dobra isso amanhã. O que trava: preço, agenda ou medo do convênio reclamar?"</li>
+        <li>"Postal, BACEN, STF, TST… carteira federal sonhada. Como é a divisão particular vs convênio hoje?"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Perguntas-chave do diagnóstico</h4>
+      <ul>
+        <li class="q">Faturamento, ticket cirúrgico, % particular vs convênio</li>
+        <li class="q">Como é a divisão de casos cirúrgicos na ICOD? Opera particular ou convênio?</li>
+        <li class="q">Residência e fellowship (provável HBDF/HRAN + pé HOG ou IOT-HCFMUSP)</li>
+        <li class="q">Por que nunca abriu marca pessoal em 8 anos? O que trava?</li>
+        <li class="q">Vida pessoal — tudo ausente publicamente, conhecer a pessoa</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">
+    <div class="lbl">Cuidados</div>
+    <ul>
+      <li>Pegada digital quase zero → pesquisa pode soar invasiva. <strong>Perguntar mais que afirmar</strong></li>
+      <li>Perfil presumido: introvertido técnico, alta empatia, baixa autopromoção. É o <strong>competente quieto</strong>, não o ortopedista alfa-influencer</li>
+      <li>Não confundir com homônimos (Paulo Victor Almeida, Paulo Victor Fernandes Sales @dr.paulovictor)</li>
+      <li>Review negativo: paciente reclamou de pagar honorário cirúrgico por fora do convênio → teto de monetização no modelo atual</li>
+    </ul>
+  </div>
+
+  <div class="links">
+    <a href="https://www.doctoralia.com.br/paulo-victor-de-souza-pereira/ortopedista-traumatologista/aguas-claras" target="_blank" rel="noopener">Doctoralia</a>
+    <a href="https://icod.com.br/" target="_blank" rel="noopener">ICOD</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="mk">Cirurgião Particular Premium</p>
+    <p style="margin-top:8px">Briefing reservado · uso interno Patrick + Mateus · gerado em 23/05/2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
